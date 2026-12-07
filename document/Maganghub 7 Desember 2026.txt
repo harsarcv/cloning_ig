@@ -1,0 +1,65 @@
+Maganghub 7 November 2026
+Maiharsa Muara
+
+Main Topic : Lanjutan DOM
+
+Event DOM
+- event merepresentasikan sebuah kejadian didalam DOM, kejadiannya bisa dilakukan oleh user atau dijalankan dengan API
+- cara mendengarkan event bisa menggunakan event handler atau addEventListener()
+- di event handler bisa langsung inline di html atau bisa di method
+- cara membuat event handler bisa menggunakan on<event> missal onclick
+- kalua pake addEventListener bisa taro dua parameter, yang dimana parameter pertama itu eventnya, klo yang keduanya itu bisa diisi anonymous function 
+- kalau pake eventhandler perubahan terakhir dialkukan akan menimpa perubahan sebelumnya
+- kalau pake eventlistener akan menambah perubahannya
+
+DOM Traversal
+- artinya penelusuran DOM
+- awalnya seleksi dom dulu, lalu memilih elemen yang lain beerdasarkan elemen awal 
+- jadi bisa berfungsi agar tidak terlalu banyak seleksi DOM
+- bisa menggunakan parentElement untuk menelusuri parent sebuah elemen
+- bisa looping pake foreach
+- bisa menggunakan parentElement untuk node
+- nextSibling itu untuk sodara kandung setelah dari elemen yg dipilih
+- previousSibling itu kebalikannya
+- bisa ditumpuk
+
+Prevent Default
+- untuk mencegah aksi default
+
+Event Bubbling 
+- kita memberikan event kepada sebuah elemen maka akan berlaku untuk elemen pembungkusnya juga
+- jadi bisa buat event beruntun sampai gaada elemen pembungkus lagi
+- bisa di stop dengan stopPropagation
+
+----------------
+Implementasi javascript
+- dom selection buat image, lalu membuat array kosong
+- dom selection untuk button slideshow
+- buat fungsi foto sebelum dan sesudah
+- tambah event onclick
+- tambah fungsi buat show foto
+- dom selection untuk slide 
+- buat fungsi updateindicator buat class aktif foto yang ditampilkan
+- buat fungsi untuk memanggil showfoto
+- tambah modal pake tag dialog untuk upload foto di html
+- tambah css buat modal
+- tambah tombol close nya
+- buat logika tombol diklik dan ditutup menggunakan if
+- benerin css dialog nya karna masih belum di center
+- ambil elemen photo inputan user lalu membuat pengujian biar bisa liat di console cuma untuk ngecek fotonya berhasil ke input ga
+- buat kondisi yang didalamnya ada fungsi buat ngeliat atau preview foto yg kita upload
+- benerin ui untuk upload foto karna belom sesuai css nya
+- nambahin display none untuk instruksi upload foto biar pas preview isinya fotonya aja
+- tambahin kondisi untuk mencegah foto berukuran lebih dari 500kb
+- ubah kondisi biar bisa upload foto lebih dari satu
+- susun ulang html biar bisa untuk modal yang bagian caption juga
+- atur css nya 
+- buat kondisi untuk maxlength si karakter di caption
+- buat validasi agar caption tidak mengandung url
+- tambahin validasi lagi 
+- tambahin kondisi Ketika klik bagikan maka postingan dan caption akan masuk ke dalam local storage
+- foto sudah bisa masuk ke local storage tinggal tammpilin di halaman Utama
+- tambahin fungsi untuk mengambil postingan dengan cara getItem
+- buat selection untuk postingan, pake innerHTMl buat perbarui isi html nya
+- pakai foreach untuk tambahin postingan ke grid baru
+- buat agar setelah postingan berhasil ada alert nya dan auto ke close

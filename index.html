@@ -48,7 +48,7 @@
             </a>
           </li>
           <li class="sidebar-icon">
-            <a href="#create">
+            <a href="#create" id="createButton">
               <img src="assets/icons/plus.svg" alt="" />
               <span>Buat</span></a
             >
@@ -178,13 +178,7 @@
         </section>
 
         <section class="post" id="post">
-          <div class="post-grid">
-            <article class="post-item">
-              <a href="post-detail.html">
-                <img src="assets/profile/dummy-post1.jpg" alt="Post 1" />
-              </a>
-            </article>
-          </div>
+          <div class="post-grid" id="postGrid"></div>
         </section>
       </section>
     </main>
@@ -237,6 +231,113 @@
         <img src="assets/profile/foto-profil.jpg" alt="" />
       </div>
     </div>
+
+    <dialog id="uploadDialog" class="upload-dialog">
+      <div class="upload-modal" id="uploadModal">
+        <section id="cropStep" class="crop-step">
+          <div class="upload-header">
+            <button type="button" id="closeDialog">
+              <img src="assets/icons/x.svg" alt="Tutup" />
+            </button>
+
+            <h2>Buat postingan baru</h2>
+
+            <button type="button" id="nextStep">Selanjutnya</button>
+          </div>
+
+          <div class="crop-content">
+            <div id="uploadInitial">
+              <div class="upload-icon">
+                <img src="assets/icons/upload.svg" alt="Upload foto" />
+              </div>
+
+              <p>Seret foto dan video di sini</p>
+
+              <label for="photoInput" class="upload-button">
+                Pilih dari komputer
+              </label>
+            </div>
+
+            <input
+              type="file"
+              id="photoInput"
+              accept="image/*"
+              multiple
+              hidden
+            />
+
+            <div id="photoPreview" class="photo-preview">
+              <div class="preview-image-container"></div>
+
+              <button type="button" class="preview-previous">
+                <img src="assets/icons/arrow-left.svg" alt="Sebelumnya" />
+              </button>
+
+              <button type="button" class="preview-next">
+                <img src="assets/icons/arrow-right.svg" alt="Selanjutnya" />
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <section id="captionStep" class="caption-step">
+          <div class="upload-header">
+            <button type="button" id="backStep">
+              <img src="assets/icons/arrow-left.svg" alt="Kembali" />
+            </button>
+
+            <h2>Buat postingan baru</h2>
+
+            <button type="button" id="shareButton">Bagikan</button>
+          </div>
+
+          <div class="upload-body">
+            <div class="caption-image-preview">
+              <div id="captionImageContainer"></div>
+
+              <button type="button" class="caption-previous">
+                <img src="assets/icons/arrow-left.svg" alt="Sebelumnya" />
+              </button>
+
+              <button type="button" class="caption-next">
+                <img src="assets/icons/arrow-right.svg" alt="Selanjutnya" />
+              </button>
+            </div>
+
+            <div class="caption-content">
+              <div class="caption-user">
+                <img src="assets/profile/foto-profil.jpg" alt="Foto profil" />
+
+                <span>prabowo</span>
+              </div>
+
+              <textarea
+                id="captionInput"
+                placeholder="Tambahkan keterangan..."
+                maxlength="500"
+              ></textarea>
+
+              <div class="caption-footer">
+                <span><img src="assets/icons/smile.svg" alt="Emoji" /></span>
+                <span id="captionCounter">0/500</span>
+              </div>
+
+              <div class="caption-options">
+                <button type="button">
+                  <span>Tambahkan lokasi</span>
+                  <img src="assets/icons/map-pin.svg" alt="" />
+                </button>
+
+                <button type="button">
+                  <span>Tambahkan kolaborator</span>
+                  <img src="assets/icons/user-plus.svg" alt="" />
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </dialog>
     <script src="script.js"></script>
   </body>
 </html>

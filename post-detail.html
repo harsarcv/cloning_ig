@@ -86,26 +86,17 @@
 
     <main class="post-modal">
       <section class="post-media">
-        <img
-          src="assets/profile/dummy-post1.jpg"
-          alt="Foto postingan"
-          class="main-image"
-        />
+        <img src="" alt="Foto postingan" class="main-image" />
 
-        <button class="previous-button">
+        <button class="previous-button" type="button">
           <img src="assets/icons/arrow-left.svg" alt="Previous" />
         </button>
 
-        <button class="next-button">
+        <button class="next-button" type="button">
           <img src="assets/icons/arrow-right.svg" alt="Next" />
         </button>
 
-        <div class="image-indicator">
-          <span class="active"></span>
-          <span></span>
-          <span></span>
-          <span></span>
-        </div>
+        <div class="image-indicator"></div>
       </section>
 
       <section class="post-information">
@@ -126,19 +117,9 @@
             <div>
               <p>
                 <strong>prabowo</strong>
-                Presiden melangsungkan pertemuan bilateral dengan Presiden
-                Republik Rakyat Tiongkok.
+                <span id="postCaption"></span>
               </p>
-
-              <p>
-                Dalam pertemuan tersebut, Presiden menyampaikan apresiasi kepada
-                Presiden Maiharsa Muara
-              </p>
-
-              <p class="location">Indonesia 18 November 2026.</p>
-
-              <p class="photo-credit">Foto: Tim Media Presiden</p>
-              <span class="post-date">4 hari yang lalu</span>
+              <span class="post-date" id="postDate"></span>
             </div>
           </article>
 
@@ -202,5 +183,6 @@
         </form>
       </section>
     </main>
+    <script src="script.js"></script>
   </body>
 </html>

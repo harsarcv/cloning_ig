@@ -390,6 +390,699 @@ aside {
   }
 }
 
+.upload-dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: 48rem;
+  max-width: 92vw;
+  height: 40rem;
+  max-height: 88vh;
+  padding: 0;
+  border: none;
+  border-radius: 0.75rem;
+  background: #262626;
+  color: white;
+  overflow: hidden;
+
+  &::backdrop {
+    background: rgb(0 0 0 / 75%);
+  }
+
+  .upload-modal {
+    width: 100%;
+    height: 100%;
+
+    .upload-header {
+      position: relative;
+      height: 3.5rem;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 1.25rem;
+      border-bottom: 1px solid #363636;
+
+      h2 {
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: 1rem;
+        font-weight: 600;
+        white-space: nowrap;
+      }
+
+      button {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: none;
+        background: transparent;
+        color: white;
+        font-size: 0.875rem;
+        font-weight: 600;
+        cursor: pointer;
+        filter: invert(1);
+
+        img {
+          width: 1.25rem;
+          height: 1.25rem;
+        }
+      }
+
+      #closeDialog {
+        order: 3;
+      }
+
+      #nextStep,
+      #shareButton {
+        display: none;
+        order: 3;
+        color: #7da8ff;
+        filter: none;
+      }
+
+      #backStep {
+        order: 1;
+      }
+    }
+
+    .crop-step {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+
+      .crop-content {
+        position: relative;
+        flex: 1;
+        min-height: 0;
+        overflow: hidden;
+        background: #121212;
+
+        #uploadInitial {
+          width: 100%;
+          height: 100%;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          gap: 1rem;
+
+          p {
+            font-size: 1rem;
+          }
+
+          .upload-icon img {
+            width: 4rem;
+          }
+
+          .upload-button {
+            padding: 0.6rem 1rem;
+            border-radius: 0.5rem;
+            background: #0095f6;
+            font-size: 0.875rem;
+            font-weight: 600;
+            cursor: pointer;
+          }
+        }
+
+        .photo-preview {
+          display: none;
+          position: absolute;
+          inset: 0;
+          width: 100%;
+          height: 100%;
+          overflow: hidden;
+
+          &.active {
+            display: block;
+          }
+
+          .preview-image-container {
+            width: 100%;
+            height: 100%;
+
+            img {
+              width: 100%;
+              height: 100%;
+              object-fit: contain;
+            }
+          }
+
+          button {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 5;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            width: 2.5rem;
+            height: 2.5rem;
+            padding: 0.5rem;
+            border: none;
+            border-radius: 50%;
+            background: rgb(0 0 0 / 60%);
+            cursor: pointer;
+
+            img {
+              width: 1.25rem;
+              height: 1.25rem;
+              filter: invert(1);
+            }
+          }
+
+          .preview-previous {
+            left: 1rem;
+          }
+
+          .preview-next {
+            right: 1rem;
+          }
+        }
+      }
+    }
+
+    .caption-step {
+      display: none;
+      width: 100%;
+      height: 100%;
+      flex-direction: column;
+
+      .upload-body {
+        display: grid;
+        grid-template-columns: 1.4fr 1fr;
+        flex: 1;
+        min-height: 0;
+
+        .caption-image-preview {
+          position: relative;
+          min-width: 0;
+          min-height: 0;
+          overflow: hidden;
+          background: #121212;
+
+          #captionImageContainer {
+            width: 100%;
+            height: 100%;
+
+            img {
+              width: 100%;
+              height: 100%;
+              object-fit: contain;
+            }
+          }
+
+          button {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 5;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            width: 2.5rem;
+            height: 2.5rem;
+            padding: 0.5rem;
+            border: none;
+            border-radius: 50%;
+            background: rgb(0 0 0 / 60%);
+            cursor: pointer;
+
+            img {
+              width: 1.25rem;
+              height: 1.25rem;
+              filter: invert(1);
+            }
+          }
+
+          .caption-previous {
+            left: 1rem;
+          }
+
+          .caption-next {
+            right: 1rem;
+          }
+        }
+
+        .caption-content {
+          display: flex;
+          flex-direction: column;
+          min-width: 0;
+          min-height: 0;
+          padding: 1rem;
+          border-left: 1px solid #363636;
+          overflow-y: auto;
+
+          .caption-user {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 0.875rem;
+            font-weight: 600;
+
+            img {
+              width: 2rem;
+              height: 2rem;
+              border-radius: 50%;
+              object-fit: cover;
+            }
+          }
+
+          #captionInput {
+            flex: 1;
+            width: 100%;
+            min-height: 8rem;
+            margin-top: 1rem;
+            padding: 0;
+            resize: none;
+            border: none;
+            outline: none;
+            background: transparent;
+            color: white;
+            font: inherit;
+
+            &::placeholder {
+              color: #a8a8a8;
+            }
+          }
+
+          .caption-footer {
+            display: flex;
+            justify-content: space-between;
+            padding-bottom: 1rem;
+            color: #a8a8a8;
+            font-size: 0.75rem;
+          }
+
+          .caption-options {
+            border-top: 1px solid #363636;
+
+            button {
+              width: 100%;
+              display: flex;
+              align-items: center;
+              justify-content: space-between;
+              padding: 1rem 0;
+              border: none;
+              background: transparent;
+              color: white;
+              font-size: 0.875rem;
+              cursor: pointer;
+
+              img {
+                width: 1.25rem;
+                height: 1.25rem;
+                filter: invert(1);
+              }
+            }
+          }
+        }
+      }
+    }
+
+    &.has-photo {
+      .crop-step {
+        .upload-header {
+          #closeDialog {
+            order: 1;
+          }
+
+          #nextStep {
+            display: flex;
+          }
+        }
+      }
+    }
+
+    &.show-caption {
+      .crop-step {
+        display: none;
+      }
+
+      .caption-step {
+        display: flex;
+
+        .upload-header {
+          #shareButton {
+            display: flex;
+          }
+        }
+      }
+    }
+  }
+}
+
+.upload-dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: 48rem;
+  max-width: 92vw;
+  height: 40rem;
+  max-height: 88vh;
+  padding: 0;
+  border: none;
+  border-radius: 0.75rem;
+  background: #262626;
+  color: white;
+  overflow: hidden;
+
+  &::backdrop {
+    background: rgb(0 0 0 / 75%);
+  }
+
+  .upload-modal {
+    width: 100%;
+    height: 100%;
+
+    .upload-header {
+      position: relative;
+      height: 3.5rem;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 1.25rem;
+      border-bottom: 1px solid #363636;
+
+      h2 {
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: 1rem;
+        font-weight: 600;
+        white-space: nowrap;
+      }
+
+      button {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: none;
+        background: transparent;
+        color: white;
+        font-size: 0.875rem;
+        font-weight: 600;
+        cursor: pointer;
+        filter: invert(1);
+
+        img {
+          width: 1.25rem;
+          height: 1.25rem;
+        }
+      }
+
+      #closeDialog {
+        order: 3;
+      }
+
+      #nextStep,
+      #shareButton {
+        display: none;
+        order: 3;
+        color: #7da8ff;
+        filter: none;
+      }
+
+      #backStep {
+        order: 1;
+      }
+    }
+
+    .crop-step {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+
+      .crop-content {
+        position: relative;
+        flex: 1;
+        min-height: 0;
+        overflow: hidden;
+        background: #121212;
+
+        #uploadInitial {
+          width: 100%;
+          height: 100%;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          gap: 1rem;
+
+          p {
+            font-size: 1rem;
+          }
+
+          .upload-icon img {
+            width: 4rem;
+          }
+
+          .upload-button {
+            padding: 0.6rem 1rem;
+            border-radius: 0.5rem;
+            background: #0095f6;
+            font-size: 0.875rem;
+            font-weight: 600;
+            cursor: pointer;
+          }
+        }
+
+        .photo-preview {
+          display: none;
+          position: absolute;
+          inset: 0;
+          width: 100%;
+          height: 100%;
+          overflow: hidden;
+
+          &.active {
+            display: block;
+          }
+
+          .preview-image-container {
+            width: 100%;
+            height: 100%;
+
+            img {
+              width: 100%;
+              height: 100%;
+              object-fit: contain;
+            }
+          }
+
+          button {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 5;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            width: 2.5rem;
+            height: 2.5rem;
+            padding: 0.5rem;
+            border: none;
+            border-radius: 50%;
+            background: rgb(0 0 0 / 60%);
+            cursor: pointer;
+
+            img {
+              width: 1.25rem;
+              height: 1.25rem;
+              filter: invert(1);
+            }
+          }
+
+          .preview-previous {
+            left: 1rem;
+          }
+
+          .preview-next {
+            right: 1rem;
+          }
+        }
+      }
+    }
+
+    .caption-step {
+      display: none;
+      width: 100%;
+      height: 100%;
+      flex-direction: column;
+
+      .upload-body {
+        display: grid;
+        grid-template-columns: 1.4fr 1fr;
+        flex: 1;
+        min-height: 0;
+
+        .caption-image-preview {
+          position: relative;
+          min-width: 0;
+          min-height: 0;
+          overflow: hidden;
+          background: #121212;
+
+          #captionImageContainer {
+            width: 100%;
+            height: 100%;
+
+            img {
+              width: 100%;
+              height: 100%;
+              object-fit: contain;
+            }
+          }
+
+          button {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 5;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            width: 2.5rem;
+            height: 2.5rem;
+            padding: 0.5rem;
+            border: none;
+            border-radius: 50%;
+            background: rgb(0 0 0 / 60%);
+            cursor: pointer;
+
+            img {
+              width: 1.25rem;
+              height: 1.25rem;
+              filter: invert(1);
+            }
+          }
+
+          .caption-previous {
+            left: 1rem;
+          }
+
+          .caption-next {
+            right: 1rem;
+          }
+        }
+
+        .caption-content {
+          display: flex;
+          flex-direction: column;
+          min-width: 0;
+          min-height: 0;
+          padding: 1rem;
+          border-left: 1px solid #363636;
+          overflow-y: auto;
+
+          .caption-user {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 0.875rem;
+            font-weight: 600;
+
+            img {
+              width: 2rem;
+              height: 2rem;
+              border-radius: 50%;
+              object-fit: cover;
+            }
+          }
+
+          #captionInput {
+            flex: 1;
+            width: 100%;
+            min-height: 8rem;
+            margin-top: 1rem;
+            padding: 0;
+            resize: none;
+            border: none;
+            outline: none;
+            background: transparent;
+            color: white;
+            font: inherit;
+
+            &::placeholder {
+              color: #a8a8a8;
+            }
+          }
+
+          .caption-footer {
+            display: flex;
+            justify-content: space-between;
+            padding-bottom: 1rem;
+            color: #a8a8a8;
+            font-size: 0.75rem;
+
+            img {
+              width: 1.25rem;
+              height: 1.25rem;
+              filter: invert(1);
+            }
+          }
+
+          .caption-options {
+            border-top: 1px solid #363636;
+
+            button {
+              width: 100%;
+              display: flex;
+              align-items: center;
+              justify-content: space-between;
+              padding: 1rem 0;
+              border: none;
+              background: transparent;
+              color: white;
+              font-size: 0.875rem;
+              cursor: pointer;
+
+              img {
+                width: 1.25rem;
+                height: 1.25rem;
+              }
+            }
+          }
+        }
+      }
+    }
+
+    &.has-photo {
+      .crop-step {
+        .upload-header {
+          #closeDialog {
+            order: 1;
+          }
+
+          #nextStep {
+            display: flex;
+          }
+        }
+      }
+    }
+
+    &.show-caption {
+      .crop-step {
+        display: none;
+      }
+
+      .caption-step {
+        display: flex;
+
+        .upload-header {
+          #shareButton {
+            display: flex;
+          }
+        }
+      }
+    }
+  }
+}
+
 .mobile-navigation {
   display: none;
   position: fixed;
