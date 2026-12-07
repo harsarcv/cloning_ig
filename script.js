@@ -75,6 +75,15 @@ if (closeDialog && uploadDialog) {
   });
 }
 
+const mobileCreateButton = document.querySelector(".mobile-create-button");
+
+if (mobileCreateButton && uploadDialog) {
+  mobileCreateButton.addEventListener("click", function (event) {
+    event.preventDefault();
+    uploadDialog.showModal();
+  });
+}
+
 //
 
 const photoInput = document.getElementById("photoInput");
