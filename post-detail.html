@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Instagram Post Detail</title>
+    <link rel="stylesheet" href="css/post-detail.css" />
+    <link rel="stylesheet" href="css/token.css" />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+
+  <body>
+    <aside>
+      <nav>
+        <header>
+          <a href="index.html">
+            <img src="assets/icons/camera.svg" alt="Instagram" />
+          </a>
+        </header>
+
+        <ul class="sidebar-menu">
+          <li class="sidebar-icon">
+            <a href="#home">
+              <img src="assets/icons/house.svg" alt="" />
+              <span>Beranda</span>
+            </a>
+          </li>
+          <li class="sidebar-icon">
+            <a href="#reel">
+              <img src="assets/icons/square-play.svg" alt="" />
+              <span>Reels</span>
+            </a>
+          </li>
+          <li class="sidebar-icon">
+            <a href="#message">
+              <img src="assets/icons/send.svg" alt="" />
+              <span>Pesan</span>
+            </a>
+          </li>
+          <li class="sidebar-icon">
+            <a href="#search">
+              <img src="assets/icons/search.svg" alt="" />
+              <span>Cari</span>
+            </a>
+          </li>
+          <li class="sidebar-icon">
+            <a href="#notification">
+              <img src="assets/icons/heart.svg" alt="" />
+              <span>Notifikasi</span>
+            </a>
+          </li>
+          <li class="sidebar-icon">
+            <a href="#create">
+              <img src="assets/icons/plus.svg" alt="" />
+              <span>Buat</span>
+            </a>
+          </li>
+          <li class="sidebar-profile">
+            <a href="#profile">
+              <img src="assets/profile/foto-profil.jpg" alt="" />
+              <span>Profil</span>
+            </a>
+          </li>
+        </ul>
+
+        <ul class="sidebar-bottom-menu">
+          <li class="sidebar-icon">
+            <a href="#extend">
+              <img src="assets/icons/text-align-justify.svg" alt="" />
+              <span>Lainnya</span>
+            </a>
+          </li>
+          <li class="sidebar-icon">
+            <a href="#meta">
+              <img src="assets/icons/squares-unite.svg" alt="" />
+              <span>Juga Dari Meta</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </aside>
+
+    <a href="index.html" class="close-button">
+      <img src="assets/icons/x.svg" alt="Close" />
+    </a>
+
+    <main class="post-modal">
+      <section class="post-media">
+        <img
+          src="assets/profile/dummy-post1.jpg"
+          alt="Foto postingan"
+          class="main-image"
+        />
+
+        <button class="previous-button">
+          <img src="assets/icons/arrow-left.svg" alt="Previous" />
+        </button>
+
+        <button class="next-button">
+          <img src="assets/icons/arrow-right.svg" alt="Next" />
+        </button>
+
+        <div class="image-indicator">
+          <span class="active"></span>
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </section>
+
+      <section class="post-information">
+        <header class="post-header">
+          <div class="account-info">
+            <img src="assets/profile/foto-profil.jpg" alt="Profile" />
+            <div>
+              <strong>prabowo</strong>
+            </div>
+          </div>
+
+          <button class="more-button">...</button>
+        </header>
+
+        <section class="post-comments">
+          <article class="caption">
+            <img src="assets/profile/foto-profil.jpg" alt="Profile" />
+            <div>
+              <p>
+                <strong>prabowo</strong>
+                Presiden melangsungkan pertemuan bilateral dengan Presiden
+                Republik Rakyat Tiongkok.
+              </p>
+
+              <p>
+                Dalam pertemuan tersebut, Presiden menyampaikan apresiasi kepada
+                Presiden Maiharsa Muara
+              </p>
+
+              <p class="location">Indonesia 18 November 2026.</p>
+
+              <p class="photo-credit">Foto: Tim Media Presiden</p>
+              <span class="post-date">4 hari yang lalu</span>
+            </div>
+          </article>
+
+          <article class="comment">
+            <img src="assets/profile/foto-profil.jpg" alt="User" />
+            <div class="comment-content">
+              <p>
+                <strong>raehan</strong>
+                PRABOWO PRESIDEN SEUMUR HIDUP
+              </p>
+
+              <div class="comment-meta">
+                <span>22 jam</span>
+                <span>5 suka</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="comment">
+            <img src="assets/profile/foto-profil.jpg" alt="User" />
+            <div class="comment-content">
+              <p>
+                <strong>kiki</strong>
+                Keren banget!
+              </p>
+
+              <div class="comment-meta">
+                <span>1 hari</span>
+                <span>2 suka</span>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <section class="post-actions">
+          <div class="action-icons">
+            <button>
+              <img src="assets/icons/heart.svg" alt="Like" />
+            </button>
+            <button>
+              <img src="assets/icons/message-circle.svg" alt="Comment" />
+            </button>
+            <button>
+              <img src="assets/icons/repeat-2.svg" alt="Repost" />
+            </button>
+            <button>
+              <img src="assets/icons/send.svg" alt="Share" />
+            </button>
+            <button class="bookmark">
+              <img src="assets/icons/bookmark.svg" alt="Save" />
+            </button>
+          </div>
+
+          <p>Disukai oleh <strong>harsa31</strong> dan lainnya</p>
+        </section>
+
+        <form class="add-comment">
+          <img src="assets/icons/smile.svg" alt="Emoji" />
+          <input type="text" placeholder="Tambahkan komentar..." />
+          <button type="submit">Kirim</button>
+        </form>
+      </section>
+    </main>
+  </body>
+</html>
