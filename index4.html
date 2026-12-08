@@ -48,14 +48,14 @@
             </a>
           </li>
           <li class="sidebar-icon">
-            <a href="#create">
+            <a href="#create" id="createButton">
               <img src="assets/icons/plus.svg" alt="" />
               <span>Buat</span></a
             >
           </li>
           <li class="sidebar-profile">
             <a href="#profile">
-              <img src="assets/profile/foto-profil.jpg" alt="" />
+              <img src="assets\profile\foto-profile.jpg" alt="" />
               <span>Profil</span>
             </a>
           </li>
@@ -80,21 +80,20 @@
     <main>
       <section class="profile">
         <div class="profile-image">
-          <img src="assets\profile\foto-profil.jpg" alt="Profile Image" />
+          <div class="story-ring"></div>
+          <img src="assets\profile\foto-profile.jpg" alt="Profile Image" />
         </div>
         <div class="profile-info">
           <div class="username">
-            <h1><strong>prabowo</strong></h1>
+            <h1><strong>harsa31</strong></h1>
           </div>
-          <p class="fullname">Prabowo Subianto</p>
+          <p class="fullname">Maiharsa Muara</p>
           <ul class="profile-stats">
             <li><strong>1.961</strong> Kiriman</li>
             <li><strong>14.3 jt</strong> Pengikut</li>
             <li><strong>1</strong> Diikuti</li>
           </ul>
-          <div class="bio">
-            <p>ini bio</p>
-          </div>
+          <div class="bio"></div>
           <div class="mutual"></div>
         </div>
         <div class="action-buttons">
@@ -106,44 +105,53 @@
       <section class="highlight">
         <ul class="highlight-list">
           <li class="highlight-image">
-            <img src="assets\profile\dummy-post.jpg" alt="Highlight 1" />
+            <img
+              src="assets\icons\476499042_18260088382278204_6891579264479382795_n.jpg"
+              alt="Highlight 1"
+            />
             <p>Highlight 1</p>
           </li>
           <li class="highlight-image">
-            <img src="assets\profile\dummy-post.jpg" alt="Highlight 2" />
+            <img
+              src="assets\icons\555719702_18031843523715693_6032594661191969292_n.webp"
+              alt="Highlight 2"
+            />
             <p>Highlight 2</p>
           </li>
           <li class="highlight-image">
-            <img src="assets\profile\dummy-post.jpg" alt="Highlight 3" />
+            <img
+              src="assets\icons\566045373_18044694608429426_5139479886810531423_n.webp"
+              alt="Highlight 3"
+            />
             <p>Highlight 3</p>
           </li>
           <li class="highlight-image">
-            <img src="assets\profile\dummy-post.jpg" alt="Highlight 4" />
+            <img
+              src="assets\icons\568053886_18129718774490395_3817087652770111691_n.jpg"
+              alt="Highlight 4"
+            />
             <p>Highlight 4</p>
           </li>
           <li class="highlight-image">
-            <img src="assets\profile\dummy-post.jpg" alt="Highlight 5" />
+            <img
+              src="assets\icons\568856480_18289947043278204_5268144610026078270_n.jpg"
+              alt="Highlight 5"
+            />
             <p>Highlight 5</p>
           </li>
           <li class="highlight-image">
-            <img src="assets\profile\dummy-post.jpg" alt="Highlight 6" />
+            <img
+              src="assets\icons\831615193_18338216530278204_8102631415909713413_n.jpg"
+              alt="Highlight 6"
+            />
             <p>Highlight 6</p>
           </li>
           <li class="highlight-image">
-            <img src="assets\profile\dummy-post.jpg" alt="Highlight 7" />
+            <img
+              src="assets\icons\551903429_17992346879700005_8117791751181949184_n.jpg"
+              alt="Highlight 7"
+            />
             <p>Highlight 7</p>
-          </li>
-          <li class="highlight-image">
-            <img src="assets\profile\dummy-post.jpg" alt="Highlight 8" />
-            <p>Highlight 8</p>
-          </li>
-          <li class="highlight-image">
-            <img src="assets\profile\dummy-post.jpg" alt="Highlight 9" />
-            <p>Highlight 9</p>
-          </li>
-          <li class="highlight-image">
-            <img src="assets\profile\dummy-post.jpg" alt="Highlight 10" />
-            <p>Highlight 10</p>
           </li>
         </ul>
       </section>
@@ -177,48 +185,7 @@
         </section>
 
         <section class="post" id="post">
-          <div class="post-grid">
-            <article class="post-item">
-              <a href="post-detail.html">
-                <img src="assets/profile/dummy-post4.jpg" alt="Post 1" />
-              </a>
-            </article>
-            <article class="post-item">
-              <a href="post-detail.html">
-                <img src="assets/profile/dummy-post4.jpg" alt="Post 1" />
-              </a>
-            </article>
-            <article class="post-item">
-              <a href="post-detail.html">
-                <img src="assets/profile/dummy-post4.jpg" alt="Post 1" />
-              </a>
-            </article>
-            <article class="post-item">
-              <a href="post-detail.html">
-                <img src="assets/profile/dummy-post4.jpg" alt="Post 1" />
-              </a>
-            </article>
-            <article class="post-item">
-              <a href="post-detail.html">
-                <img src="assets/profile/dummy-post4.jpg" alt="Post 1" />
-              </a>
-            </article>
-            <article class="post-item">
-              <a href="post-detail.html">
-                <img src="assets/profile/dummy-post4.jpg" alt="Post 1" />
-              </a>
-            </article>
-            <article class="post-item">
-              <a href="post-detail.html">
-                <img src="assets/profile/dummy-post4.jpg" alt="Post 1" />
-              </a>
-            </article>
-            <article class="post-item">
-              <a href="post-detail.html">
-                <img src="assets/profile/dummy-post4.jpg" alt="Post 1" />
-              </a>
-            </article>
-          </div>
+          <div class="post-grid" id="postGrid"></div>
         </section>
       </section>
     </main>
@@ -241,7 +208,7 @@
           </a>
         </li>
         <li>
-          <a href="#create">
+          <a href="#create" class="mobile-create-button">
             <img src="assets/icons/plus.svg" alt="Buat" />
           </a>
         </li>
@@ -252,11 +219,12 @@
         </li>
         <li class="sidebar-profile">
           <a href="#profile">
-            <img src="assets\profile\foto-profil.jpg" alt="Profil" />
+            <img src="assets\profile\foto-profile.jpg" alt="Profil" />
           </a>
         </li>
       </ul>
     </nav>
+
     <div class="floating-message">
       <div class="message-icon">
         <img src="assets/icons/send.svg" alt="Pesan" />
@@ -265,10 +233,123 @@
       <span class="message-label">Pesan</span>
 
       <div class="message-avatars">
-        <img src="assets/profile/dummy-post1.jpg" alt="" />
-        <img src="assets/profile/dummy-post.jpg" alt="" />
-        <img src="assets/profile/foto-profil.jpg" alt="" />
+        <img
+          src="assets\icons\566045373_18044694608429426_5139479886810531423_n.webp"
+          alt=""
+        />
+        <img src="assets\profile\woman-7531315_1280.png" alt="" />
+        <img src="assets\profile\foto-profile.jpg" alt="" />
       </div>
     </div>
+
+    <dialog id="uploadDialog" class="upload-dialog">
+      <div class="upload-modal" id="uploadModal">
+        <section id="cropStep" class="crop-step">
+          <div class="upload-header">
+            <button type="button" id="closeDialog">
+              <img src="assets/icons/x.svg" alt="Tutup" />
+            </button>
+
+            <h2>Buat postingan baru</h2>
+
+            <button type="button" id="nextStep">Selanjutnya</button>
+          </div>
+
+          <div class="crop-content">
+            <div id="uploadInitial">
+              <div class="upload-icon">
+                <img src="assets/icons/upload.svg" alt="Upload foto" />
+              </div>
+
+              <p>Seret foto dan video di sini</p>
+
+              <label for="photoInput" class="upload-button">
+                Pilih dari komputer
+              </label>
+            </div>
+
+            <input
+              type="file"
+              id="photoInput"
+              accept="image/*"
+              multiple
+              hidden
+            />
+
+            <div id="photoPreview" class="photo-preview">
+              <div class="preview-image-container"></div>
+
+              <button type="button" class="preview-previous">
+                <img src="assets/icons/arrow-left.svg" alt="Sebelumnya" />
+              </button>
+
+              <button type="button" class="preview-next">
+                <img src="assets/icons/arrow-right.svg" alt="Selanjutnya" />
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <section id="captionStep" class="caption-step">
+          <div class="upload-header">
+            <button type="button" id="backStep">
+              <img src="assets/icons/arrow-left.svg" alt="Kembali" />
+            </button>
+
+            <h2>Buat postingan baru</h2>
+
+            <button type="button" id="shareButton">Bagikan</button>
+          </div>
+
+          <div class="upload-body">
+            <div class="caption-image-preview">
+              <div id="captionImageContainer"></div>
+
+              <button type="button" class="caption-previous">
+                <img src="assets/icons/arrow-left.svg" alt="Sebelumnya" />
+              </button>
+
+              <button type="button" class="caption-next">
+                <img src="assets/icons/arrow-right.svg" alt="Selanjutnya" />
+              </button>
+            </div>
+
+            <div class="caption-content">
+              <div class="caption-user">
+                <img src="assets\profile\foto-profile.jpg" alt="Foto profil" />
+
+                <span>prabowo</span>
+              </div>
+
+              <textarea
+                id="captionInput"
+                placeholder="Tambahkan keterangan..."
+                maxlength="500"
+              ></textarea>
+
+              <div class="caption-footer">
+                <span><img src="assets/icons/smile.svg" alt="Emoji" /></span>
+                <span id="captionCounter">0/500</span>
+              </div>
+
+              <div class="caption-options">
+                <button type="button">
+                  <span>Tambahkan lokasi</span>
+                  <img src="assets/icons/map-pin.svg" alt="" />
+                </button>
+
+                <button type="button">
+                  <span>Tambahkan kolaborator</span>
+                  <img src="assets/icons/user-plus.svg" alt="" />
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+      <div id="notification"></div>
+    </dialog>
+    <div id="successNotification"></div>
+    <script src="script.js"></script>
   </body>
 </html>

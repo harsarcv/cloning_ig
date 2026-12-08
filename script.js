@@ -115,7 +115,7 @@ if (photoInput && photoPreview && imageContainer && uploadInitial) {
     });
 
     if (invalidFile) {
-      alert("Semua foto harus berukuran kurang dari 500 KB");
+      showNotification("Semua foto harus berukuran kurang dari 500 KB");
       photoInput.value = "";
       return;
     }
@@ -177,7 +177,7 @@ if (photoInput && photoPreview && imageContainer && uploadInitial) {
         showUploadPhoto();
       })
       .catch(function () {
-        alert("Gagal membaca salah satu foto");
+        showNotification("Gagal membaca salah satu foto");
 
         photoInput.value = "";
         uploadedPhotos = [];
@@ -277,7 +277,7 @@ if (captionPrevious && captionNext) {
 if (nextStep && uploadModal) {
   nextStep.addEventListener("click", function () {
     if (uploadedPhotos.length === 0) {
-      alert("Pilih foto terlebih dahulu");
+      showNotification("Pilih foto terlebih dahulu");
       return;
     }
 
@@ -317,24 +317,24 @@ if (shareButton && captionInput) {
     const caption = captionInput.value.trim();
 
     if (uploadedPhotos.length === 0) {
-      alert("Pilih foto terlebih dahulu");
+      showNotification("Pilih foto terlebih dahulu");
       return;
     }
 
     if (caption === "") {
-      alert("Caption tidak boleh kosong");
+      showNotification("Caption tidak boleh kosong");
       return;
     }
 
     if (caption.length < 10) {
-      alert("Caption minimal 10 karakter");
+      showNotification("Caption minimal 10 karakter");
       return;
     }
 
     const urlPattern = /(https?:\/\/|www\.)\S+/i;
 
     if (urlPattern.test(caption)) {
-      alert("Caption tidak boleh mengandung URL");
+      showNotification("Caption tidak boleh mengandung URL");
       return;
     }
 
@@ -350,8 +350,6 @@ if (shareButton && captionInput) {
     posts.push(post);
 
     localStorage.setItem("posts", JSON.stringify(posts));
-
-    alert("Postingan berhasil dibagikan!");
 
     captionInput.value = "";
     captionCounter.textContent = "0/500";
@@ -373,6 +371,8 @@ if (shareButton && captionInput) {
     uploadModal.classList.remove("show-caption");
 
     uploadDialog.close();
+
+    showSuccessNotification("Postingan berhasil dibagikan!");
 
     if (typeof renderPosts === "function") {
       renderPosts();
@@ -463,3 +463,43 @@ if (selectedPost && mainImage) {
     );
   }
 }
+
+//
+
+const notification = document.getElementById("notification");
+const successNotification = document.getElementById("successNotification");
+
+function showNotification(message) {
+  const alert = document.createElement("div");
+  alert.textContent = message;
+  notification.appendChild(alert);
+
+  setTimeout(function () {
+    alert.remove();
+  }, 3000);
+}
+
+function showSuccessNotification(message) {
+  const alert = document.createElement("div");
+  alert.textContent = message;
+  successNotification.appendChild(alert);
+
+  setTimeout(function () {
+    alert.remove();
+  }, 3000);
+}
+
+//
+
+const dropArea = uploadInitial.closest(".crop-content");
+
+dropArea.addEventListener("dragover", function (e) {
+  e.preventDefault();
+});
+
+dropArea.addEventListener("drop", function (e) {
+  e.preventDefault();
+
+  photoInput.files = e.dataTransfer.files;
+  photoInput.dispatchEvent(new Event("change"));
+});

@@ -198,6 +198,8 @@ aside {
   }
 
   .profile-info {
+    padding: var(--spacing-2xl);
+
     .username {
       h1 {
         font-size: var(--font-size-large);
@@ -279,8 +281,8 @@ aside {
 
 .highlight {
   width: 100%;
-  max-width: 45rem;
-  margin: var(--spacing-2xl) auto var(--spacing-2xl);
+  max-width: 48rem;
+  margin: var(--spacing-xl) auto var(--spacing-xl);
   padding: 0 var(--spacing-3xl);
 
   .highlight-list {
@@ -319,13 +321,26 @@ aside {
 
 .profile-tabs {
   .profile-navigation {
+    width: 100%;
+    max-width: 52rem;
+    margin: 0 auto;
+
     .navigation-post {
       display: flex;
-      justify-content: center;
+      justify-content: space-between;
       align-items: center;
-      gap: 10rem;
-      padding: 0.2rem;
+      width: 100%;
+      max-width: 65rem;
+      margin: 0 auto;
+      gap: 0;
+      padding: 0.2rem 0;
       list-style: none;
+
+      li {
+        flex: 1;
+        display: flex;
+        justify-content: center;
+      }
 
       img {
         width: 1.5rem;
@@ -339,6 +354,7 @@ aside {
         position: relative;
         display: flex;
         justify-content: center;
+        width: 100%;
         padding: var(--spacing-xl) 0;
 
         &:hover {
@@ -366,8 +382,8 @@ aside {
 .reels,
 .repost,
 .tagged {
-  width: 100%;
-  max-width: 65rem;
+  width: 84%;
+  max-width: 100rem;
   margin: 0 auto;
 
   .post-grid {
@@ -394,14 +410,14 @@ aside {
   position: fixed;
   inset: 0;
   margin: auto;
-  width: 48rem;
+  width: 40rem;
   max-width: 92vw;
   height: 40rem;
   max-height: 88vh;
   padding: 0;
   border: none;
   border-radius: 0.75rem;
-  background: #262626;
+  background: black;
   color: white;
   overflow: hidden;
 
@@ -478,7 +494,7 @@ aside {
         flex: 1;
         min-height: 0;
         overflow: hidden;
-        background: #121212;
+        background: rgb(34, 34, 41);
 
         #uploadInitial {
           width: 100%;
@@ -495,6 +511,7 @@ aside {
 
           .upload-icon img {
             width: 4rem;
+            filter: invert(1);
           }
 
           .upload-button {
@@ -549,351 +566,7 @@ aside {
             img {
               width: 1.25rem;
               height: 1.25rem;
-              filter: invert(1);
-            }
-          }
-
-          .preview-previous {
-            left: 1rem;
-          }
-
-          .preview-next {
-            right: 1rem;
-          }
-        }
-      }
-    }
-
-    .caption-step {
-      display: none;
-      width: 100%;
-      height: 100%;
-      flex-direction: column;
-
-      .upload-body {
-        display: grid;
-        grid-template-columns: 1.4fr 1fr;
-        flex: 1;
-        min-height: 0;
-
-        .caption-image-preview {
-          position: relative;
-          min-width: 0;
-          min-height: 0;
-          overflow: hidden;
-          background: #121212;
-
-          #captionImageContainer {
-            width: 100%;
-            height: 100%;
-
-            img {
-              width: 100%;
-              height: 100%;
-              object-fit: contain;
-            }
-          }
-
-          button {
-            position: absolute;
-            top: 50%;
-            transform: translateY(-50%);
-            z-index: 5;
-            display: none;
-            align-items: center;
-            justify-content: center;
-            width: 2.5rem;
-            height: 2.5rem;
-            padding: 0.5rem;
-            border: none;
-            border-radius: 50%;
-            background: rgb(0 0 0 / 60%);
-            cursor: pointer;
-
-            img {
-              width: 1.25rem;
-              height: 1.25rem;
-              filter: invert(1);
-            }
-          }
-
-          .caption-previous {
-            left: 1rem;
-          }
-
-          .caption-next {
-            right: 1rem;
-          }
-        }
-
-        .caption-content {
-          display: flex;
-          flex-direction: column;
-          min-width: 0;
-          min-height: 0;
-          padding: 1rem;
-          border-left: 1px solid #363636;
-          overflow-y: auto;
-
-          .caption-user {
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-            font-size: 0.875rem;
-            font-weight: 600;
-
-            img {
-              width: 2rem;
-              height: 2rem;
-              border-radius: 50%;
-              object-fit: cover;
-            }
-          }
-
-          #captionInput {
-            flex: 1;
-            width: 100%;
-            min-height: 8rem;
-            margin-top: 1rem;
-            padding: 0;
-            resize: none;
-            border: none;
-            outline: none;
-            background: transparent;
-            color: white;
-            font: inherit;
-
-            &::placeholder {
-              color: #a8a8a8;
-            }
-          }
-
-          .caption-footer {
-            display: flex;
-            justify-content: space-between;
-            padding-bottom: 1rem;
-            color: #a8a8a8;
-            font-size: 0.75rem;
-          }
-
-          .caption-options {
-            border-top: 1px solid #363636;
-
-            button {
-              width: 100%;
-              display: flex;
-              align-items: center;
-              justify-content: space-between;
-              padding: 1rem 0;
-              border: none;
-              background: transparent;
-              color: white;
-              font-size: 0.875rem;
-              cursor: pointer;
-
-              img {
-                width: 1.25rem;
-                height: 1.25rem;
-                filter: invert(1);
-              }
-            }
-          }
-        }
-      }
-    }
-
-    &.has-photo {
-      .crop-step {
-        .upload-header {
-          #closeDialog {
-            order: 1;
-          }
-
-          #nextStep {
-            display: flex;
-          }
-        }
-      }
-    }
-
-    &.show-caption {
-      .crop-step {
-        display: none;
-      }
-
-      .caption-step {
-        display: flex;
-
-        .upload-header {
-          #shareButton {
-            display: flex;
-          }
-        }
-      }
-    }
-  }
-}
-
-.upload-dialog {
-  position: fixed;
-  inset: 0;
-  margin: auto;
-  width: 48rem;
-  max-width: 92vw;
-  height: 40rem;
-  max-height: 88vh;
-  padding: 0;
-  border: none;
-  border-radius: 0.75rem;
-  background: #262626;
-  color: white;
-  overflow: hidden;
-
-  &::backdrop {
-    background: rgb(0 0 0 / 75%);
-  }
-
-  .upload-modal {
-    width: 100%;
-    height: 100%;
-
-    .upload-header {
-      position: relative;
-      height: 3.5rem;
-      flex-shrink: 0;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 1.25rem;
-      border-bottom: 1px solid #363636;
-
-      h2 {
-        position: absolute;
-        left: 50%;
-        transform: translateX(-50%);
-        font-size: 1rem;
-        font-weight: 600;
-        white-space: nowrap;
-      }
-
-      button {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        border: none;
-        background: transparent;
-        color: white;
-        font-size: 0.875rem;
-        font-weight: 600;
-        cursor: pointer;
-        filter: invert(1);
-
-        img {
-          width: 1.25rem;
-          height: 1.25rem;
-        }
-      }
-
-      #closeDialog {
-        order: 3;
-      }
-
-      #nextStep,
-      #shareButton {
-        display: none;
-        order: 3;
-        color: #7da8ff;
-        filter: none;
-      }
-
-      #backStep {
-        order: 1;
-      }
-    }
-
-    .crop-step {
-      width: 100%;
-      height: 100%;
-      display: flex;
-      flex-direction: column;
-
-      .crop-content {
-        position: relative;
-        flex: 1;
-        min-height: 0;
-        overflow: hidden;
-        background: #121212;
-
-        #uploadInitial {
-          width: 100%;
-          height: 100%;
-          display: flex;
-          flex-direction: column;
-          align-items: center;
-          justify-content: center;
-          gap: 1rem;
-
-          p {
-            font-size: 1rem;
-          }
-
-          .upload-icon img {
-            width: 4rem;
-          }
-
-          .upload-button {
-            padding: 0.6rem 1rem;
-            border-radius: 0.5rem;
-            background: #0095f6;
-            font-size: 0.875rem;
-            font-weight: 600;
-            cursor: pointer;
-          }
-        }
-
-        .photo-preview {
-          display: none;
-          position: absolute;
-          inset: 0;
-          width: 100%;
-          height: 100%;
-          overflow: hidden;
-
-          &.active {
-            display: block;
-          }
-
-          .preview-image-container {
-            width: 100%;
-            height: 100%;
-
-            img {
-              width: 100%;
-              height: 100%;
-              object-fit: contain;
-            }
-          }
-
-          button {
-            position: absolute;
-            top: 50%;
-            transform: translateY(-50%);
-            z-index: 5;
-            display: none;
-            align-items: center;
-            justify-content: center;
-            width: 2.5rem;
-            height: 2.5rem;
-            padding: 0.5rem;
-            border: none;
-            border-radius: 50%;
-            background: rgb(0 0 0 / 60%);
-            cursor: pointer;
-
-            img {
-              width: 1.25rem;
-              height: 1.25rem;
-              filter: invert(1);
+              filter: invert(1) !important;
             }
           }
 
@@ -1085,6 +758,7 @@ aside {
 
 .mobile-navigation {
   display: none;
+  margin-top: var(--spacing-2xl);
   position: fixed;
   bottom: 0;
   left: 0;
@@ -1178,7 +852,26 @@ aside {
   }
 
   main {
+    margin-left: 0;
+    width: 100%;
+    min-width: 0;
     padding-bottom: var(--mobile-navigation-height);
+    overflow-x: hidden;
+  }
+
+  .post,
+  .reels,
+  .repost,
+  .tagged {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+
+    .post-grid {
+      width: 100%;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 2px;
+    }
   }
 
   .mobile-navigation {
@@ -1186,7 +879,6 @@ aside {
   }
 
   .profile {
-    margin: var(--spacing-2xl) auto;
     padding: 0 var(--spacing-xl);
     grid-template-columns: 7rem minmax(0, 1fr);
     column-gap: var(--spacing-xl);
@@ -1264,7 +956,7 @@ aside {
     padding: 0 var(--spacing-xl);
 
     .highlight-list {
-      overflow-x: auto;
+      overflow-x: hidden;
       scrollbar-width: none;
     }
 
@@ -1272,8 +964,8 @@ aside {
       flex: 0 0 auto;
 
       img {
-        width: 4.5rem;
-        height: 4.5rem;
+        width: 3.5rem;
+        height: 3.5rem;
       }
     }
   }
@@ -1312,6 +1004,276 @@ aside {
   .floating-message {
     display: none;
   }
+
+  .upload-dialog {
+    width: min(70vw, 32rem);
+    height: min(70vw, 32rem);
+    max-width: 90vw;
+    max-height: 85dvh;
+    transition:
+      width 0.35s ease,
+      height 0.4s ease;
+
+    &:has(.upload-modal.show-caption) {
+      height: min(85dvh, 36rem);
+    }
+
+    .upload-modal {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      height: 100%;
+      min-height: 0;
+
+      .upload-header {
+        flex: 0 0 3.5rem;
+        #nextStep {
+          padding-top: 0.4rem;
+          font-size: 0.5rem;
+        }
+      }
+
+      .crop-step {
+        flex: 1;
+        width: 100%;
+        height: auto;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+
+        .crop-content {
+          position: relative;
+          flex: 1;
+          min-height: 0;
+          width: 100%;
+          overflow: hidden;
+
+          #uploadInitial {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            display: grid;
+            grid-template-columns: minmax(0, 1fr);
+            align-content: center;
+            justify-items: center;
+            gap: 1rem;
+            margin: 0;
+            padding: 1rem;
+            box-sizing: border-box;
+            text-align: center;
+
+            p {
+              display: block;
+              width: 100%;
+              max-width: 100%;
+              min-width: 0;
+              margin: 0;
+              text-align: center;
+              white-space: normal;
+              overflow-wrap: break-word;
+            }
+
+            .upload-icon {
+              display: flex;
+              align-items: center;
+              justify-content: center;
+
+              img {
+                display: block;
+                width: 4rem;
+                height: auto;
+              }
+            }
+
+            .upload-button {
+              justify-self: center;
+              margin: 0;
+            }
+          }
+        }
+      }
+
+      .caption-step {
+        flex: 1;
+        width: 100%;
+        height: auto;
+        min-height: 0;
+        display: none;
+        flex-direction: column;
+
+        .upload-body {
+          flex: 1;
+          min-height: 0;
+          grid-template-columns: 1fr;
+          grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
+          overflow: hidden;
+
+          .caption-image-preview {
+            min-width: 0;
+            min-height: 0;
+          }
+
+          .caption-content {
+            min-width: 0;
+            min-height: 0;
+            padding: 0.75rem;
+            border-left: none;
+            border-top: 1px solid #363636;
+            overflow: hidden;
+
+            #captionInput {
+              min-height: 0;
+              flex: 1;
+            }
+          }
+        }
+      }
+    }
+  }
+
+  #notification,
+  #successNotification {
+    top: 1rem;
+    right: 1rem;
+    left: 1rem;
+    width: auto;
+
+    div {
+      width: 100%;
+      padding: 0.875rem 1rem;
+      font-size: 0.85rem;
+      overflow-wrap: anywhere;
+    }
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .upload-dialog {
+    width: 92vw;
+    max-width: 92vw;
+    height: min(92vw, 65dvh);
+    max-height: 88dvh;
+    border-radius: 0.5rem;
+
+    &:has(.upload-modal.show-caption) {
+      height: 88dvh;
+    }
+
+    .upload-modal {
+      .upload-header {
+        flex-basis: 3rem;
+        padding: 0 0.75rem;
+
+        h2 {
+          font-size: 0.85rem;
+        }
+
+        button {
+          font-size: 0.8rem;
+        }
+      }
+
+      .crop-step {
+        .crop-content {
+          #uploadInitial {
+            gap: 0.75rem;
+            padding: 0.75rem;
+
+            p {
+              display: block;
+              width: 100%;
+              max-width: 100%;
+              min-width: 0;
+              font-size: 0.875rem;
+              text-align: center;
+              white-space: normal;
+              overflow-wrap: break-word;
+              margin: 0;
+            }
+
+            .upload-icon img {
+              width: 3rem;
+            }
+
+            .upload-button {
+              padding: 0.55rem 0.85rem;
+              font-size: 0.8rem;
+            }
+          }
+        }
+      }
+      .caption-step {
+        .upload-body {
+          grid-template-columns: 1fr;
+          grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
+
+          .caption-content {
+            padding: 0.65rem;
+
+            .caption-user {
+              gap: 0.5rem;
+              font-size: 0.8rem;
+
+              img {
+                width: 1.75rem;
+                height: 1.75rem;
+              }
+            }
+
+            #captionInput {
+              min-height: 0;
+              margin-top: 0.5rem;
+              font-size: 0.85rem;
+            }
+
+            .caption-footer {
+              padding-bottom: 0.5rem;
+              font-size: 0.7rem;
+            }
+
+            .caption-options {
+              button {
+                padding: 0.5rem 0;
+                font-size: 0.8rem;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+
+  #notification,
+  #successNotification {
+    top: 0.75rem;
+    right: 0.75rem;
+    left: 0.75rem;
+
+    div {
+      padding: 0.75rem;
+      font-size: 0.8rem;
+    }
+  }
+}
+#notification,
+#successNotification {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  z-index: 9999;
+
+  div {
+    background-color: var(--color-background);
+    color: var(--color-text);
+    border: 3px solid var(--color-border);
+    padding: 1rem 1.5rem;
+    margin-bottom: 0.5rem;
+    border-radius: 0.5rem;
+    box-shadow: 0 0.25rem 0.75rem #0002;
+    font-size: 1rem;
+    font-weight: 500;
+  }
 }
 
 @media screen and (min-width: 769px) {
@@ -1327,7 +1289,7 @@ aside {
   .reels .post-grid,
   .repost .post-grid,
   .tagged .post-grid {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
   }
 }
 
@@ -1336,7 +1298,7 @@ aside {
   .reels .post-grid,
   .repost .post-grid,
   .tagged .post-grid {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
 
@@ -1345,15 +1307,7 @@ aside {
   .reels .post-grid,
   .repost .post-grid,
   .tagged .post-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-}
-
-@media screen and (max-width: 768px) {
-  main {
-    margin-left: 0;
-    width: 100%;
-    min-width: 0;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 

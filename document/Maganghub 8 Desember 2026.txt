@@ -1,0 +1,11 @@
+Maganghub 8 November 2026
+Maiharsa Muara
+
+Main Topic : Lanjut Implementasi javascript untuk alert dan responsive
+
+- buat html baru untuk alert berupa notification
+- tambah style untuk id notification
+- tambahin javascript buat function baru Namanya shownotification
+- semua alert di javascript diganti jadi shownotification
+- benerin css untuk media responsive bagian modal upload-dialog
+- tambahin function untuk drag foto
