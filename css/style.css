@@ -851,6 +851,10 @@ aside {
   }
 }
 
+.app-warning {
+  display: none;
+}
+
 @media screen and (max-width: 768px) {
   aside {
     display: none;
@@ -881,6 +885,19 @@ aside {
 
   .mobile-navigation {
     display: block;
+  }
+
+  .app-warning {
+    display: block;
+    position: fixed;
+    bottom: var(--mobile-navigation-height);
+    width: 100%;
+    padding: 0.75rem;
+    background: #262626;
+    color: white;
+    text-align: center;
+    font-size: 0.8rem;
+    z-index: 999;
   }
 
   .profile {
@@ -1154,6 +1171,9 @@ aside {
 }
 
 @media screen and (max-width: 480px) {
+  .profile-stats {
+    gap: 0.8rem !important;
+  }
   .upload-dialog {
     width: 92vw;
     max-width: 92vw;

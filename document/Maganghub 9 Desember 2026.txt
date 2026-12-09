@@ -1,0 +1,21 @@
+Maganghub 9 November 2026
+Maiharsa Muara
+
+Main Topic : Revisi js Instagram dan implementasi js shopee 
+
+Task :
+Instagram:
+- buat kondisi kalau close dialog dia gambarnya otomatis ilang jadi kosong lagi kaya awal
+- buat media di bagian feed Instagram itu jadi center
+- detect media yang dipake misalnya android atau ios terus buat behavior nya ngikutin ui Instagram
+- implementasi removeaddlistener
+
+Shopee:
+- buat crud halaman admin buat nyimpen data pake js
+- gambarnya masukin ke asset aja
+
+Progress:
+- buat event baru close biar walau sudah upload foto pas dialog ditutup fotonya ilang dan pas dibuka tampilannya belum ada fotonya
+- buat property untuk mendeteksi device yang digunakan menggunakan navigator user agent dengan cara membuat beberapa kondisi untuk mendeteksinya dan mengeceknya di console
+- buat behavior untuk hilangin tombol plus dan tambahin elemen untuk memberi tahu kalua mau upload buka pakai aplikasi
+- menambahkan fungsi untuk tombol previous dan next pada slide show dengan menerapkan removeeventlistener, dengan kondisi jika gambar tidak lebih dari satu maka akan hilang tombolnya

@@ -9,3 +9,15 @@ Main Topic : Lanjut Implementasi javascript untuk alert dan responsive
 - semua alert di javascript diganti jadi shownotification
 - benerin css untuk media responsive bagian modal upload-dialog
 - tambahin function untuk drag foto
+- benerin responsive biar lebih stabil 
+
+revisi ig
+- klo belum upload itu harus nya pas di close dia isi nya ilang lg
+- terus foto itu harus center
+- detect media nya 
+- implementasi removeaddlistener
+
+revisi shopee
+- tambahin crud halaman admin nyimpen data
+- gambarnya masukin ke file asset
+

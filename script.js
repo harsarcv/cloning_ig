@@ -51,9 +51,14 @@ function updateIndicator() {
   });
 }
 
-if (nextButton && previousButton) {
+function enableSlideshow() {
   nextButton.addEventListener("click", nextPhoto);
   previousButton.addEventListener("click", previousPhoto);
+}
+
+function disableSlideshow() {
+  nextButton.removeEventListener("click", nextPhoto);
+  previousButton.removeEventListener("click", previousPhoto);
 }
 
 //
@@ -445,6 +450,12 @@ if (selectedPost && mainImage) {
 
   showPhoto();
 
+  if (photos.length > 1) {
+    enableSlideshow();
+  } else {
+    disableSlideshow();
+  }
+
   const postCaption = document.getElementById("postCaption");
   const postDate = document.getElementById("postDate");
 
@@ -503,3 +514,42 @@ dropArea.addEventListener("drop", function (e) {
   photoInput.files = e.dataTransfer.files;
   photoInput.dispatchEvent(new Event("change"));
 });
+
+//
+
+uploadDialog.addEventListener("close", function () {
+  photoInput.value = "";
+  uploadedPhotos = [];
+  currentUploadIndex = 0;
+  imageContainer.innerHTML = "";
+  photoPreview.classList.remove("active");
+  uploadInitial.style.display = "flex";
+  captionInput.value = "";
+});
+
+//
+const userAgent = navigator.userAgent;
+
+const isAndroid = /Android/i.test(userAgent);
+const isIOS = /iPhone|iPad|iPod/i.test(userAgent);
+
+if (isAndroid) {
+  console.log("Perangkat Android");
+} else if (isIOS) {
+  console.log("Perangkat iOS");
+} else {
+  console.log("Perangkat lainnya");
+}
+
+//
+
+if (isAndroid || isIOS) {
+  document.querySelector(".mobile-upload").style.display = "none";
+
+  document
+    .querySelector(".mobile-navigation")
+    .insertAdjacentHTML(
+      "afterend",
+      '<p class="app-warning">Gunakan aplikasi untuk membuat postingan.</p>',
+    );
+}
