@@ -3,7 +3,7 @@ Maiharsa Muara
 
 Main Topic : Revisi js Instagram dan implementasi js shopee 
 
-Task :
+TASK
 Instagram:
 - buat kondisi kalau close dialog dia gambarnya otomatis ilang jadi kosong lagi kaya awal
 - buat media di bagian feed Instagram itu jadi center
@@ -14,8 +14,21 @@ Shopee:
 - buat crud halaman admin buat nyimpen data pake js
 - gambarnya masukin ke asset aja
 
-Progress:
+Progress IG:
 - buat event baru close biar walau sudah upload foto pas dialog ditutup fotonya ilang dan pas dibuka tampilannya belum ada fotonya
 - buat property untuk mendeteksi device yang digunakan menggunakan navigator user agent dengan cara membuat beberapa kondisi untuk mendeteksinya dan mengeceknya di console
 - buat behavior untuk hilangin tombol plus dan tambahin elemen untuk memberi tahu kalua mau upload buka pakai aplikasi
 - menambahkan fungsi untuk tombol previous dan next pada slide show dengan menerapkan removeeventlistener, dengan kondisi jika gambar tidak lebih dari satu maka akan hilang tombolnya
+
+Progress Shopee:
+- buat html tambah produk yang didalamnya ada nama,kategori, Harga, Harga sebelum diskon, jumlah terjual, status produk, deskripsi produk, foto produk
+- lalu buat html varian produk yang berisi warna, ukuran, sama stok
+- buat tombol untuk simpan produk 
+- buat table untuk hasil dari simpan produk
+- dom selection buat form, images, imagespreview sama hasil table
+- buat fungsi untuk preview foto yang dipilih di selection
+- buat event submit untuk menyimpan data data yang diisi di form ke variable variable lalu disimpan ke dalam product di localstorage
+- dom manipulation buat isi html bagian table untuk data yang telah di submit sebelumnya menggunakan innerHTML dan apppend
+- tambah fungsi untuk delete product
+- buat absolute span untuk indicator barang di keranjang
+- buat fungsi javascript untuk deteksi jumlah isi array di products
